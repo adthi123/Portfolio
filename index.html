@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adithyan Biju — Portfolio</title>
+  <meta name="description" content="Portfolio of Adithyan Biju — Final-year Computer Science student. Projects: Carbon footprint calculator, Fake news/video detection, Smart Eco-Defence Post, etc." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> 
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa7bf; --accent:#7dd3fc; --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071027 0%, #0f1724 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:36px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04203a}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center;margin-top:36px}
+    .intro h1{font-size:clamp(28px,5vw,40px);margin:0 0 12px}
+    .intro p{margin:0 0 18px;color:var(--muted);line-height:1.6}
+    .cta{display:flex;gap:12px}
+    .primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; padding:12px 16px;border-radius:10px;border:none;cursor:pointer}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+    /* Sections */
+    section{margin-top:28px}
+    h2.section-title{margin:0 0 14px;font-size:18px}
+
+    /* Projects grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 8px;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project .meta{display:flex;justify-content:space-between;margin-top:12px;align-items:center}
+    .chip{padding:6px 8px;border-radius:999px;background:var(--glass);font-size:12px;color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    form button{margin-top:8px}
+
+    /* Footer */
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){.hero,.contact-grid{grid-template-columns:1fr}nav{display:none}} 
+
+    /* subtle animations */
+    .reveal{opacity:0;transform:translateY(8px);transition:all 520ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* project modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.show{display:flex}
+    .modal{background:linear-gradient(180deg,#061322,#07172a);padding:18px;border-radius:12px;max-width:800px;width:100%;border:1px solid rgba(255,255,255,0.04)}
+
+    /* small helper */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AB</div>
+        <div>
+          <div style="font-weight:700">Adithyan Biju</div>
+          <div class="muted" style="font-size:12px">Final-year CSE • Placement-focused • Web & ML</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#contact">Contact</a>
+        <button id="themeToggle" class="btn" aria-pressed="false">Toggle Theme</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro reveal">
+          <h1>Hello — I build web apps & AI projects.</h1>
+          <p>I am a final-year Computer Science student focused on building practical, placement-ready projects: carbon footprint calculators, fake news/video detection systems, and IoT-enabled sustainability prototypes. I enjoy clean UI, readable code, and solving real problems.</p>
+          <div class="cta">
+            <a class="primary" href="#projects">See projects</a>
+            <a class="btn" href="#contact">Hire / Contact</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted)">Based in India • Open to internships & collaborations</div>
+        </div>
+        <!-- Removed profile photo section -->
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="grid reveal">
+          <article class="project" data-id="p1">
+            <h3>Carbon Footprint Calculator</h3>
+            <p>An interactive web app that estimates individual carbon emissions and gives reduction suggestions. Includes leaderboard and peer review validation for task completion.</p>
+            <div class="meta">
+              <span class="chip">HTML/CSS/JS</span>
+              <button class="btn" onclick="openModal('p1')">Details</button>
+            </div>
+          </article>
+
+          <article class="project" data-id="p2">
+            <h3>Fake Video / News Detection</h3>
+            <p>Prototype using ML/NLP to detect manipulated videos and misinformation. Focus on feature extraction and explainability.</p>
+            <div class="meta">
+              <span class="chip">Python • ML</span>
+              <button class="btn" onclick="openModal('p2')">Details</button>
+            </div>
+          </article>
+
+          <article class="project" data-id="p3">
+            <h3>Smart Eco-Defence Post (SEDP)</h3>
+            <p>Modular defence post concept: solar-powered, AI surveillance, environmental sensors, and low-power communications.</p>
+            <div class="meta">
+              <span class="chip">Embedded • ML</span>
+              <button class="btn" onclick="openModal('p3')">Details</button>
+            </div>
+          </article>
+
+          <article class="project" data-id="p4">
+            <h3>Water Quality Tester (Hardware + App)</h3>
+            <p>Final-year project idea: sensor node + mobile app to measure pH, turbidity, and contaminants with cloud logging.</p>
+            <div class="meta">
+              <span class="chip">IoT • React Native</span>
+              <button class="btn" onclick="openModal('p4')">Details</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="card reveal">
+          <p class="muted">I am currently in my final year of Computer Science engineering with a focus on practical projects that combine web development, machine learning, and embedded systems. I prepare for placements and internships by building projects that are both demonstrative and production-minded.</p>
+          <div style="margin-top:12px">
+            <strong>What I bring:</strong>
+            <ul>
+              <li>Full-stack web development (HTML/CSS/JS, Node.js)</li>
+              <li>Machine learning prototyping and evaluation</li>
+              <li>Embedded systems & IoT integration</li>
+              <li>Clean documentation & testable code</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3 class="section-title">Skills</h3>
+          <div class="skills reveal">
+            <div class="skill">JavaScript</div>
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">Python</div>
+            <div class="skill">Machine Learning</div>
+            <div class="skill">IoT / Embedded C</div>
+            <div class="skill">Git & CI</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <div class="card reveal">
+            <p class="muted">Want to work together? Drop a message — I reply within 48 hours.</p>
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <label class="muted">Name</label>
+              <input name="name" required placeholder="Your name">
+              <label class="muted">Email</label>
+              <input name="email" type="email" required placeholder="you@example.com">
+              <label class="muted">Message</label>
+              <textarea name="message" rows="4" required placeholder="Short message"></textarea>
+              <button class="primary" type="submit">Send Message</button>
+            </form>
+          </div>
+
+          <aside class="card reveal">
+            <h3>Get in touch</h3>
+            <p class="muted">Email: <a href="#" id="emailLink">adithyanbiju55555@gmail.com</a></p>
+            <p class="muted">Resume: <a href="#" id="resumeLink">Download (placeholder)</a></p>
+            <div style="margin-top:12px">
+              <strong>Availability</strong>
+              <div class="muted">Open to internships & final-placement opportunities.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Adithyan Biju — Built using HTML, CSS & JS
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div id="modalContent"></div>
+      <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // reveal on load
+    window.addEventListener('load',()=>{document.querySelectorAll('.reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),120*i))});
+
+    // theme toggle (simple)
+    const themeToggle = document.getElementById('themeToggle');
+    let dark=true;
+    themeToggle.addEventListener('click',()=>{
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty('--bg','#f7fbff');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#4b5563');
+        document.documentElement.style.setProperty('--accent','#2563eb');
+        document.body.style.color='#071422';
+        themeToggle.setAttribute('aria-pressed','true');
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#9aa7bf');
+        document.documentElement.style.setProperty('--accent','#7dd3fc');
+        document.body.style.color='';
+        themeToggle.setAttribute('aria-pressed','false');
+      }
+    });
+
+    // contact form handler (demo)
+    function handleContact(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {name:f.name.value,email:f.email.value,message:f.message.value};
+      // For demo we just show a friendly message. Replace with actual API call.
+      alert('Thanks, '+data.name+"! Message received (demo).\nEmail: "+data.email);
+      f.reset();
+    }
+
+    // modal
+    const modal = document.getElementById('modal');
+    function openModal(id){
+      const map = {
+        'p1':{title:'Carbon Footprint Calculator', content:<h3>Carbon Footprint Calculator</h3><p>Web app that estimates CO₂e from transport, energy, diet and purchases. Features: task-based reductions, random peer validation for task verification (to prevent cheating), leaderboard, and API for aggregated stats.</p><p><strong>Tech:</strong> HTML/CSS/JS, Node.js backend, MongoDB, simple auth.</p>},
+        'p2':{title:'Fake Video / News Detection', content:<h3>Fake Video / News Detection</h3><p>Prototype combining video forensics features and NLP classification. Focused on explainable features and incremental model improvement.</p><p><strong>Tech:</strong> Python, OpenCV, transformers, Flask API.</p>},
+        'p3':{title:'Smart Eco-Defence Post (SEDP)', content:<h3>Smart Eco-Defence Post (SEDP)</h3><p>Modular sensors, solar power, and low-power AI for perimeter monitoring and environmental sensing. Designed for remote deployment.</p><p><strong>Tech:</strong> Raspberry Pi/STM32, TinyML, LoRa comms.</p>},
+        'p4':{title:'Water Quality Tester', content:<h3>Water Quality Tester</h3><p>Hardware prototype to measure pH and turbidity with cloud logging and mobile notifications. Designed for campus-level monitoring.</p><p><strong>Tech:</strong> Arduino/ESP32, sensors, Firebase.</p>}
+      };
+      const info = map[id];
+      document.getElementById('modalContent').innerHTML = info ? info.content : '<p>Project details not found.</p>';
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true')}
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+    // copy email on click
+    document.getElementById('emailLink').addEventListener('click', (e)=>{ 
+      e.preventDefault(); 
+      navigator.clipboard && navigator.clipboard.writeText('adithyanbiju55555@gmail.com'); 
+      alert('Email copied to clipboard: adithyanbiju55555@gmail.com'); 
+    });
+
+    // resume link placeholder
+    document.getElementById('resumeLink').addEventListener('click',(e)=>{ e.preventDefault(); alert('Resume download placeholder — attach your resume file and update the link in the HTML.'); });
+
+  </script>
+</body>
+</html>
+```
